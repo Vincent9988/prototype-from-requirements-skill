@@ -10,10 +10,13 @@
 <!-- 本页完全由 js/config.js 驱动，不需要修改。页面再多也只有三个标签页，页面目录支持搜索和筛选。 -->
 <header class="pt-hero">
   <div class="pt-wrap">
-    <div class="pt-brand"><span class="pt-logo" id="logo"></span><span id="p-tag"></span></div>
-    <h1 id="p-name"></h1>
-    <p id="p-desc"></p>
-    <div class="pt-meta" id="p-meta"></div>
+    <div class="pt-hero-text">
+      <div class="pt-brand"><span class="pt-logo" id="logo"></span><span id="p-tag"></span></div>
+      <h1 id="p-name"></h1>
+      <p id="p-desc"></p>
+      <div class="pt-meta" id="p-meta"></div>
+    </div>
+    <div class="pt-stats" id="stats"></div>
   </div>
 </header>
 
@@ -57,25 +60,25 @@
   $("p-tag").textContent = "产品原型" + (prod.version ? " · " + prod.version : "");
   $("p-name").textContent = prod.name || "";
   $("p-desc").textContent = prod.description || "";
-  var chips = [];
-  chips.push('<span class="pt-chip"><b>' + P.filter(real).length + "</b>个页面</span>");
-  chips.push('<span class="pt-chip"><b>' + keys.length + "</b>个端</span>");
-  if (flows.length) chips.push('<span class="pt-chip"><b>' + flows.length + "</b>条核心流程</span>");
-  if (prod.canvas) chips.push('<span class="pt-chip">' + esc(prod.canvas) + "</span>");
-  if (prod.basis) chips.push('<span class="pt-chip">依据 ' + esc(prod.basis) + "</span>");
-  if (prod.date) chips.push('<span class="pt-chip">' + esc(prod.date) + "</span>");
-  $("p-meta").innerHTML = chips.join("");
+  var metas = [prod.canvas, prod.basis ? "依据 " + prod.basis : "", prod.date ? "更新 " + prod.date : ""].filter(Boolean);
+  $("p-meta").innerHTML = metas.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("");
+  var stats = [[P.filter(real).length, "个页面"], [keys.length, "个端"]];
+  if (flows.length) stats.push([flows.length, "条核心流程"]);
+  $("stats").innerHTML = stats.map(function (x) { return '<div class="pt-stat"><b>' + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("");
   $("foot").textContent = [prod.name, prod.version, prod.date].filter(Boolean).join(" · ");
 
-  // 各端入口：一端一张小卡，整卡可点
+  // 各端入口：整卡可点，显示角色、页面数与优先级分布
   var iconOf = { admin: "dashboard", mobile: "phone", none: "user" };
   $("ends").innerHTML = keys.map(function (k) {
-    var e = E[k], th = Proto.themeOf(k), n = P.filter(function (p) { return p.end === k && real(p); }).length;
+    var e = E[k], th = Proto.themeOf(k), list = P.filter(function (p) { return p.end === k; });
+    var cnt = function (lv) { return list.filter(function (p) { return p.p === lv; }).length; };
     var link = e.home && Proto.byId(e.home) ? Proto.href(e.home) : "#";
     return '<a class="pt-end" href="' + link + '" style="--end-color:' + th.primary + ";--end-bg:" + th.bg + '">' +
-      '<span class="pt-end-ic">' + Proto.icon(iconOf[e.layout] || "dashboard") + "</span>" +
-      '<span class="pt-end-body"><span class="pt-end-name">' + esc(e.name) + "<small>" + n + " 页</small></span>" +
-      '<span class="pt-end-users">' + esc(e.users || "") + "</span></span><span class=\"pt-end-go\">›</span></a>";
+      '<div class="pt-end-top"><span class="pt-end-ic">' + Proto.icon(iconOf[e.layout] || "dashboard") + "</span><div>" +
+      '<div class="pt-end-name">' + esc(e.name) + '</div><div class="pt-end-users">' + esc(e.users || "") + "</div></div></div>" +
+      '<div class="pt-end-foot"><span class="tag plain tag-outline">' + list.filter(real).length + ' 页</span>' +
+      (cnt("P0") ? '<span class="tag plain tag-red">P0 ' + cnt("P0") + "</span>" : "") + (cnt("P1") ? '<span class="tag plain tag-orange">P1 ' + cnt("P1") + "</span>" : "") +
+      '<span class="pt-end-go">进入首页 →</span></div></a>';
   }).join("");
 
   // 标签页：只显示有内容的
@@ -86,7 +89,7 @@
   function showTab(id) {
     tabs.forEach(function (t) { $("panel-" + t[0]).classList.toggle("hidden", t[0] !== id); });
     document.querySelectorAll(".pt-tab").forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-tab") === id); });
-    if (history.replaceState) history.replaceState(null, "", "#" + id);
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search + "#" + id);
   }
   $("tabs").innerHTML = tabs.map(function (t) { return '<span class="pt-tab" data-tab="' + t[0] + '">' + t[1] + (t[2] !== "" ? "<em>" + t[2] + "</em>" : "") + "</span>"; }).join("");
   $("tabs").onclick = function (e) { var t = e.target.closest(".pt-tab"); if (t) showTab(t.getAttribute("data-tab")); };
@@ -125,8 +128,8 @@
       html += '<div class="pt-group' + (collapsed[k] && !st.q ? " collapsed" : "") + '" data-end="' + k + '" style="--end-color:' + Proto.themeOf(k).primary + '">' +
         '<div class="pt-group-head"><span class="dot"></span>' + esc(E[k].name) + '<span class="n">' + list.length + '</span><span class="chev">' + Proto.icon("chevron-right") + '</span></div><div class="pt-pages">' +
         list.map(function (p) {
-          return '<a class="pt-page" href="' + Proto.href(p.id) + '" title="' + esc(p.desc || "") + '"><span class="pid">' + esc(p.id) + '</span><span class="pname">' + esc(p.name) + "</span>" +
-            (p.alias ? '<span class="pa">弹窗</span>' : "") + '<span class="pp ' + esc(p.p || "") + '">' + esc(p.p || "-") + "</span></a>";
+          return '<a class="pt-page" href="' + Proto.href(p.id) + '"><div class="top"><span class="pid">' + esc(p.id) + "</span>" + (p.alias ? '<span class="pa">弹窗</span>' : "") +
+            '<span class="pp ' + esc(p.p || "") + '">' + esc(p.p || "-") + '</span></div><div class="pname">' + esc(p.name) + '</div><div class="pdesc">' + esc(p.desc || "") + "</div></a>";
         }).join("") + "</div></div>";
     });
     $("catalog").innerHTML = html || '<div class="empty"><div class="e-icon">' + Proto.icon("search") + '</div><div class="e-title">没有匹配的页面</div><div>换个关键字或清除筛选条件试试。</div></div>';
