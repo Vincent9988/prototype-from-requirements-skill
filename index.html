@@ -10,17 +10,16 @@
 <!-- 本页完全由 js/config.js 驱动，不需要修改。页面再多也只有三个标签页，页面目录支持搜索和筛选。 -->
 <header class="pt-hero">
   <div class="pt-wrap">
-    <div class="pt-hero-text">
-      <div class="pt-brand"><span class="pt-logo" id="logo"></span><span id="p-tag"></span></div>
-      <h1 id="p-name"></h1>
-      <p id="p-desc"></p>
-      <div class="pt-meta" id="p-meta"></div>
-    </div>
+    <div class="pt-brand"><span class="pt-logo" id="logo"></span><span>产品原型</span><span class="pt-ver" id="p-ver"></span></div>
+    <h1 id="p-name"></h1>
+    <p id="p-desc"></p>
+    <div class="pt-meta" id="p-meta"></div>
     <div class="pt-stats" id="stats"></div>
   </div>
 </header>
 
 <main class="pt-wrap pt-main">
+  <div class="pt-label">各端入口 <small>点击进入对应端的首页</small></div>
   <section class="pt-ends" id="ends"></section>
 
   <section class="pt-panel">
@@ -57,7 +56,7 @@
   // 头部
   document.title = "原型导航 - " + (prod.name || "");
   $("logo").innerHTML = Proto.icon("dashboard");
-  $("p-tag").textContent = "产品原型" + (prod.version ? " · " + prod.version : "");
+  $("p-ver").textContent = prod.version || ""; if (!prod.version) $("p-ver").classList.add("hidden");
   $("p-name").textContent = prod.name || "";
   $("p-desc").textContent = prod.description || "";
   var metas = [prod.canvas, prod.basis ? "依据 " + prod.basis : "", prod.date ? "更新 " + prod.date : ""].filter(Boolean);
