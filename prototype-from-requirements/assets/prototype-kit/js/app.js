@@ -13,14 +13,14 @@
 
   /* ---------- 主题预设 ---------- */
   var THEMES = {
-    blue:   { primary: "#2f54eb", hover: "#1d39c4", bg: "#f0f5ff", border: "#adc6ff", sider: "#0f1c3f" },
-    indigo: { primary: "#5b4ee6", hover: "#4335c9", bg: "#f2f0ff", border: "#c4bdff", sider: "#1c1640" },
-    cyan:   { primary: "#0e9f9a", hover: "#0a7f7b", bg: "#e6fffb", border: "#87e8de", sider: "#0b2b2e" },
-    green:  { primary: "#1f9d55", hover: "#147a40", bg: "#ebfaf1", border: "#9be3b7", sider: "#10291b" },
-    orange: { primary: "#e8620c", hover: "#c44f05", bg: "#fff4eb", border: "#ffc69a", sider: "#2b1a10" },
-    red:    { primary: "#d93a3a", hover: "#b52626", bg: "#fff0f0", border: "#ffb3b3", sider: "#2e1212" },
-    purple: { primary: "#722ed1", hover: "#531dab", bg: "#f9f0ff", border: "#d3adf7", sider: "#1f1033" },
-    gray:   { primary: "#3a4a63", hover: "#26334a", bg: "#f0f2f5", border: "#c3cad6", sider: "#161c26" }
+    blue:   { primary: "#3370ff", hover: "#2a5ee0", bg: "#eef3ff", border: "#b4cdff", sider: "#0f1f4a" },
+    indigo: { primary: "#5b5bd6", hover: "#4a4ab8", bg: "#f0f0ff", border: "#c7c7f5", sider: "#1b1b4a" },
+    cyan:   { primary: "#0e9aa0", hover: "#0a7e83", bg: "#e6f6f7", border: "#9fdadd", sider: "#0a2e30" },
+    green:  { primary: "#12a150", hover: "#0d8541", bg: "#e9f7ef", border: "#a6dcbf", sider: "#0d2b1b" },
+    orange: { primary: "#e8710a", hover: "#c75d03", bg: "#fff2e5", border: "#ffcf9f", sider: "#2e1a0a" },
+    red:    { primary: "#e5383b", hover: "#c22b2e", bg: "#fff0f0", border: "#f7b7b8", sider: "#2e1011" },
+    purple: { primary: "#7c3aed", hover: "#6428c7", bg: "#f3ecff", border: "#d2b8fb", sider: "#20123d" },
+    gray:   { primary: "#3d4a5c", hover: "#2b3646", bg: "#eef1f5", border: "#c3cad4", sider: "#161c26" }
   };
   function themeOf(endKey) { var e = ENDS[endKey] || {}; return THEMES[e.theme] || THEMES.blue; }
   function applyTheme(el, endKey) {
