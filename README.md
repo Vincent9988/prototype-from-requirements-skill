@@ -19,7 +19,7 @@
 | 移动端：我的工单 | [mb-03-my-tickets](https://vincent9988.github.io/prototype-from-requirements-skill/pages/mb-03-my-tickets.html) |
 | 移动端：工单进度 | [mb-04-ticket-progress](https://vincent9988.github.io/prototype-from-requirements-skill/pages/mb-04-ticket-progress.html) |
 
-预览由 GitHub Actions 自动发布 `prototype-from-requirements/assets/prototype-kit/`，每次修改模板后会自动更新。
+预览内容来自 `gh-pages` 分支，它是 `prototype-from-requirements/assets/prototype-kit/` 的静态副本，由 GitHub Pages 直接发布。修改模板后需要同步一次 `gh-pages` 分支才会更新预览。
 
 ## 它做什么
 
