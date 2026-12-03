@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 范本：步骤向导 / 表单页（步骤条 + 选择卡片 + 表单分组 + 校验示例 + 条件按钮 + 成功页） -->
+<body data-page="AD-05" data-default-state="device=none">
+<div id="app-content">
+
+  <div class="page-header">
+    <div>
+      <h1>代员工报修</h1>
+      <div class="desc">员工无法使用手机时，由主管代为登记。提交后进入待派单。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="steps" data-wizard="w">
+      <div class="step"><span class="circle">1</span><span class="s-title">选择设备</span><span class="line"></span></div>
+      <div class="step"><span class="circle">2</span><span class="s-title">描述故障</span><span class="line"></span></div>
+      <div class="step"><span class="circle">3</span><span class="s-title">确认提交</span></div>
+    </div>
+
+    <!-- 第 1 步 -->
+    <div data-wizard-panel="w" data-step="1">
+      <div class="flex gap-12 mb-16 max-w-760">
+        <input class="input flex-1" value="注塑机">
+        <button class="btn btn-primary"><i data-icon="search"></i>搜索设备</button>
+      </div>
+      <div class="radio-cards">
+        <div class="radio-card" data-set-state="device=picked">
+          <span class="rc-dot"></span>
+          <div class="rc-body">
+            <div class="rc-title">注塑机 IM-07 <span class="tag tag-outline mono">EQ-IM-0007</span><span class="tag tag-green">运行中</span></div>
+            <div class="desc-list cols-4 mt-8">
+              <div class="desc-item"><span class="k">位置</span><span class="v">二号厂房 A 线</span></div>
+              <div class="desc-item"><span class="k">型号</span><span class="v">HX-2800</span></div>
+              <div class="desc-item"><span class="k">责任工程师</span><span class="v">吴杰</span></div>
+              <div class="desc-item"><span class="k">近 30 天报修</span><span class="v">2 次</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="radio-card" data-set-state="device=picked">
+          <span class="rc-dot"></span>
+          <div class="rc-body">
+            <div class="rc-title">注塑机 IM-03 <span class="tag tag-outline mono">EQ-IM-0003</span><span class="tag tag-orange">维修中</span></div>
+            <div class="desc-list cols-4 mt-8">
+              <div class="desc-item"><span class="k">位置</span><span class="v">二号厂房 A 线</span></div>
+              <div class="desc-item"><span class="k">型号</span><span class="v">HX-2800</span></div>
+              <div class="desc-item"><span class="k">责任工程师</span><span class="v">孙磊</span></div>
+              <div class="desc-item"><span class="k">近 30 天报修</span><span class="v">1 次</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span class="left">请先选择一台设备</span>
+        <a class="btn" href="ad-02-ticket-list.html">取消</a>
+        <button class="btn btn-primary disabled" data-enable-when="device=picked" data-wizard-next="w">下一步</button>
+      </div>
+    </div>
+
+    <!-- 第 2 步 -->
+    <div data-wizard-panel="w" data-step="2">
+      <div class="form-section">
+        <div class="form-section-title">报修人</div>
+        <div class="form-grid cols-3">
+          <div class="field"><label><span class="req">*</span>报修人</label><input class="input" value="周婷"></div>
+          <div class="field"><label>部门</label><input class="input" value="生产部" readonly><div class="help">根据报修人自动带出</div></div>
+          <div class="field"><label><span class="req">*</span>联系电话</label><input class="input error" value="1381234"><div class="err">请输入 11 位手机号</div></div>
+        </div>
+      </div>
+      <div class="form-section">
+        <div class="form-section-title">故障信息</div>
+        <div class="form-grid">
+          <div class="field"><label><span class="req">*</span>故障类型</label><select class="select"><option>液压系统</option><option>电气系统</option><option>机械结构</option><option>其他</option></select></div>
+          <div class="field"><label><span class="req">*</span>紧急程度</label>
+            <div class="segmented"><span class="seg active">紧急</span><span class="seg">较急</span><span class="seg">一般</span></div>
+            <div class="help">紧急：4 小时内完成；较急：8 小时；一般：48 小时</div>
+          </div>
+          <div class="field span-all"><label><span class="req">*</span>故障描述</label><textarea class="textarea">开模时液压系统有明显异响，压力表在 8–14 MPa 间波动。</textarea></div>
+          <div class="field span-all"><label>现场照片（最多 9 张）</label><div class="upload-zone"><i data-icon="upload"></i> 点击或拖拽上传图片</div></div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <button class="btn" data-wizard-prev="w">上一步</button>
+        <button class="btn" data-toast="草稿已保存">保存草稿</button>
+        <button class="btn btn-primary" data-wizard-next="w">下一步</button>
+      </div>
+    </div>
+
+    <!-- 第 3 步 -->
+    <div data-wizard-panel="w" data-step="3">
+      <div class="desc-list cols-2 max-w-760">
+        <div class="desc-item"><span class="k">设备</span><span class="v">注塑机 IM-07（EQ-IM-0007）</span></div>
+        <div class="desc-item"><span class="k">位置</span><span class="v">二号厂房 A 线</span></div>
+        <div class="desc-item"><span class="k">报修人</span><span class="v">周婷 · 生产部 · 13812345678</span></div>
+        <div class="desc-item"><span class="k">紧急程度</span><span class="v"><span class="tag plain tag-red">紧急</span>（4 小时内完成）</span></div>
+        <div class="desc-item span-all"><span class="k">故障描述</span><span class="v">开模时液压系统有明显异响，压力表在 8–14 MPa 间波动。</span></div>
+      </div>
+      <div class="banner banner-info mt-24"><i data-icon="info" class="b-icon"></i><div class="b-body">提交后工单进入“待派单”，报修人会收到短信通知。<span class="note" data-note="原型建议：需求文档未说明通知渠道，原型暂按短信。">待确认</span></div></div>
+      <div class="footer-bar">
+        <button class="btn" data-wizard-prev="w">上一步</button>
+        <button class="btn btn-primary" data-wizard-goto="w:4">提交</button>
+      </div>
+    </div>
+
+    <!-- 成功页 -->
+    <div data-wizard-panel="w" data-step="4">
+      <div class="result-page">
+        <div class="r-icon">✓</div>
+        <h1>工单已提交</h1>
+        <div class="text-2">工单号 <b class="mono">WO-2026-11-0459</b>，当前状态：待派单。</div>
+        <div class="flex gap-8 mt-24 justify-center">
+          <a class="btn btn-primary" href="ad-03-ticket-detail.html?open=modal-dispatch">立即派单</a>
+          <a class="btn" href="ad-02-ticket-list.html">返回列表</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

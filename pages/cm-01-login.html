@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 范本：无框架页面（登录 / 公开页）。所属端 layout 为 none -->
+<body data-page="CM-01" data-default-state="login=normal">
+<div id="app-content">
+  <div class="auth-page">
+    <div class="auth-visual">
+      <div class="flex gap-12"><span class="avatar"><i data-icon="tool"></i></span><b>企业设备报修工单系统</b></div>
+      <div>
+        <h1>报修更快一步<br>设备停机更少一点</h1>
+        <p class="mt-16">员工扫码报修，主管一键派单，工程师在线处理，报修人确认验收，全流程留痕可追溯。</p>
+        <div class="flex gap-24 mt-24 fs-13">
+          <span>平均响应 18 分钟</span><span>本月完成工单 386 张</span><span>验收满意度 96%</span>
+        </div>
+      </div>
+      <div class="fs-12">© 2026 星海制造集团 信息中心</div>
+    </div>
+    <div class="auth-form">
+      <div class="state-switcher">
+        <span class="ss-label">原型状态：</span>
+        <span class="ss-btn" data-set-state="login=normal">正常</span>
+        <span class="ss-btn" data-set-state="login=error">密码错误</span>
+        <span class="ss-btn" data-set-state="login=captcha">需验证码</span>
+      </div>
+      <h1 class="mb-8">登录</h1>
+      <div class="text-3 mb-24">使用工号或手机号登录</div>
+      <div class="banner banner-error hidden" data-show="login=error,captcha"><i data-icon="x-circle" class="b-icon"></i><div class="b-body">账号或密码错误，还可尝试 3 次</div></div>
+      <div class="field mb-16"><label>账号</label><input class="input" value="LT20190012"></div>
+      <div class="field mb-16"><label>密码</label><input class="input" type="password" value="12345678"></div>
+      <div class="field mb-16 hidden" data-show="login=captcha"><label>图形验证码</label><div class="input-group"><input class="input" placeholder="请输入验证码"><span class="addon mono">8K2P</span></div></div>
+      <div class="flex-between mb-24 fs-13"><label class="checkbox"><input type="checkbox" checked>7 天内自动登录</label><a data-toast="请联系系统管理员重置密码">忘记密码？</a></div>
+      <a class="btn btn-primary btn-lg" href="ad-01-dashboard.html">登录</a>
+      <div class="text-3 fs-13 mt-24">演示入口：<a href="ad-01-dashboard.html">管理后台</a> · <a href="mb-01-home.html">员工端 H5</a></div>
+    </div>
+  </div>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

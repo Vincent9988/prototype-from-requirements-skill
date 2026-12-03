@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 范本：移动端表单（单元格表单 + 选项 + 照片上传 + 底部按钮 + 提交确认 + 成功态） -->
+<body data-page="MB-02" data-default-state="form=edit">
+
+<!-- data-aside：放到手机框左侧说明栏，不占手机屏幕 -->
+<div class="state-switcher" data-aside>
+  <span class="ss-label">原型状态：</span>
+  <span class="ss-btn" data-set-state="form=edit">填写中</span>
+  <span class="ss-btn" data-set-state="form=success">提交成功</span>
+</div>
+
+<div id="app-content">
+  <div data-show="form=edit">
+    <div class="m-section">
+      <div class="m-section-title">设备信息</div>
+      <div class="m-cells">
+        <div class="m-cell"><span class="c-label"><span class="req">*</span>设备</span><span class="c-value">注塑机 IM-07</span><span class="c-arrow">›</span></div>
+        <div class="m-cell"><span class="c-label">位置</span><span class="c-value text-2">二号厂房 A 线</span></div>
+        <div class="m-cell"><span class="c-label">设备编号</span><span class="c-value mono text-2">EQ-IM-0007</span></div>
+      </div>
+
+      <div class="m-section-title">故障信息</div>
+      <div class="m-cells">
+        <div class="m-cell"><span class="c-label"><span class="req">*</span>故障类型</span><span class="c-value">液压系统</span><span class="c-arrow">›</span></div>
+        <div class="m-cell"><span class="c-label"><span class="req">*</span>紧急程度</span><span class="c-value"><span class="segmented"><span class="seg active">紧急</span><span class="seg">较急</span><span class="seg">一般</span></span></span></div>
+        <div class="m-cell"><span class="c-label">是否停机</span><span class="c-value"><label class="radio"><input type="radio" name="stop" checked>是</label><label class="radio"><input type="radio" name="stop">否</label></span></div>
+        <div class="m-cell vertical"><span class="c-label"><span class="req">*</span>故障描述</span><textarea placeholder="请描述故障现象">开模时液压系统有明显异响，压力表来回跳。</textarea></div>
+        <div class="m-cell vertical"><span class="c-label">现场照片（2/9）</span><div class="m-photos mt-8"><span class="m-photo"></span><span class="m-photo"></span><span class="m-photo add">+</span></div></div>
+      </div>
+      <div class="m-cells">
+        <div class="m-cell"><span class="c-label">联系电话</span><span class="c-value">138****6621</span></div>
+      </div>
+    </div>
+    <div class="m-bottom-bar" data-show="form=edit"><button class="m-btn-block" data-open="modal-submit">提交报修</button></div>
+  </div>
+
+  <div data-show="form=success" class="hidden">
+    <div class="result-page">
+      <div class="r-icon">✓</div>
+      <h1>报修已提交</h1>
+      <div class="text-2 fs-13">工单号 <span class="mono">WO-2026-11-0458</span><br>主管将尽快为您派单</div>
+      <div class="m-section mt-24"><a class="m-btn-block" href="mb-04-ticket-progress.html?state=status=pending">查看进度</a><a class="m-btn-block ghost mt-16" href="mb-01-home.html">返回首页</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="modal-submit">
+  <div class="modal">
+    <div class="modal-header"><h2>确认提交报修？</h2></div>
+    <div class="modal-body">提交后可在“我的工单”查看处理进度</div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-set-state="form=success">提交</button></div>
+  </div>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

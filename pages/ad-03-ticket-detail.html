@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 范本：详情页（状态切换器 + 摘要卡 + 状态横幅 + 流程进度 + 页签 + 时间线 + 弹窗） -->
+<body data-page="AD-03" data-default-state="status=pending">
+<div id="app-content">
+
+  <div class="state-switcher">
+    <span class="ss-label">原型状态演示：</span>
+    <span class="ss-btn" data-set-state="status=pending">待派单</span>
+    <span class="ss-btn" data-set-state="status=processing">处理中</span>
+    <span class="ss-btn" data-set-state="status=accept">待验收</span>
+    <span class="ss-btn" data-set-state="status=rejected">已驳回</span>
+    <span class="ss-btn" data-set-state="status=done">已完成</span>
+  </div>
+
+  <!-- 摘要卡：编号 + 状态 + 主操作 + 关键属性 -->
+  <div class="summary-card">
+    <div class="s-head">
+      <h1 class="mono">WO-2026-11-0458</h1>
+      <span class="tag tag-gray" data-show="status=pending">待派单</span>
+      <span class="tag tag-blue" data-show="status=processing">处理中</span>
+      <span class="tag tag-orange" data-show="status=accept">待验收</span>
+      <span class="tag tag-red" data-show="status=rejected">已驳回</span>
+      <span class="tag tag-green" data-show="status=done">已完成</span>
+      <span class="tag plain tag-red">紧急</span>
+      <div class="actions">
+        <button class="btn" data-open="modal-close" data-show="status=pending,processing,rejected">关闭工单</button>
+        <button class="btn btn-primary" data-open="modal-dispatch" data-show="status=pending">派单</button>
+        <button class="btn" data-open="modal-dispatch" data-show="status=processing,rejected">改派</button>
+        <button class="btn btn-primary" data-toast="已提醒报修人验收" data-show="status=accept">提醒验收</button>
+        <button class="btn" data-toast="已生成 PDF" data-show="status=done"><i data-icon="download"></i>导出维修单</button>
+      </div>
+    </div>
+    <div class="desc-list cols-4">
+      <div class="desc-item"><span class="k">设备</span><span class="v">注塑机 IM-07（EQ-IM-0007）</span></div>
+      <div class="desc-item"><span class="k">位置</span><span class="v">二号厂房 A 线</span></div>
+      <div class="desc-item"><span class="k">报修人</span><span class="v">周婷 · 生产部 · 138****6621</span></div>
+      <div class="desc-item"><span class="k">提交时间</span><span class="v">2026-11-30 09:18</span></div>
+      <div class="desc-item"><span class="k">维修工程师</span><span class="v"><span data-show="status=pending" class="text-3">未指派</span><span data-show="status=processing,accept,rejected,done">吴杰</span></span></div>
+      <div class="desc-item"><span class="k">SLA 时限</span><span class="v">4 小时（至 13:18）</span></div>
+      <div class="desc-item"><span class="k">来源</span><span class="v">员工端扫码报修</span></div>
+      <div class="desc-item"><span class="k">关联历史工单</span><span class="v"><a>2 张</a></span></div>
+    </div>
+  </div>
+
+  <!-- 状态横幅：说明原因、人、时间、下一步 -->
+  <div class="banner banner-info" data-show="status=pending"><i data-icon="info" class="b-icon"></i><div class="b-body"><div class="b-title">工单等待派单</div>已等待 42 分钟，距 SLA 时限还有 3 小时 18 分钟。</div><span class="b-action"><button class="btn btn-sm btn-primary" data-open="modal-dispatch">立即派单</button></span></div>
+  <div class="banner banner-warning" data-show="status=accept"><i data-icon="clock" class="b-icon"></i><div class="b-body"><div class="b-title">维修已完成，等待报修人验收</div>吴杰于 11:42 提交维修结果。报修人 24 小时内未处理将自动验收通过。<span class="note" data-note="原型建议：自动验收时限 24 小时，需求文档未明确，待确认。">待确认</span></div></div>
+  <div class="banner banner-error" data-show="status=rejected"><i data-icon="x-circle" class="b-icon"></i><div class="b-body"><div class="b-title">验收被驳回 · 周婷 · 2026-11-30 12:05</div>驳回原因：开模时仍有轻微异响，压力表读数波动。工单已退回工程师重新处理。</div></div>
+  <div class="banner banner-success" data-show="status=done"><i data-icon="check-circle" class="b-icon"></i><div class="b-body"><div class="b-title">已验收通过 · 周婷 · 2026-11-30 12:30</div>评价：★★★★★ 响应及时，处理专业。</div></div>
+
+  <!-- 流程进度 -->
+  <div class="card">
+    <div class="card-header"><h2>处理进度</h2></div>
+    <div class="steps" data-show="status=pending">
+      <div class="step done"><span class="circle">✓</span><span class="s-title">提交报修</span><span class="line"></span></div>
+      <div class="step active"><span class="circle">2</span><span class="s-title">派单</span><span class="line"></span></div>
+      <div class="step "><span class="circle">3</span><span class="s-title">维修处理</span><span class="line"></span></div>
+      <div class="step "><span class="circle">4</span><span class="s-title">验收</span></div>
+    </div>
+    <div class="steps" data-show="status=processing,rejected">
+      <div class="step done"><span class="circle">✓</span><span class="s-title">提交报修</span><span class="line"></span></div>
+      <div class="step done"><span class="circle">✓</span><span class="s-title">派单</span><span class="line"></span></div>
+      <div class="step active"><span class="circle">3</span><span class="s-title">维修处理</span><span class="line"></span></div>
+      <div class="step "><span class="circle">4</span><span class="s-title">验收</span></div>
+    </div>
+    <div class="steps" data-show="status=accept">
+      <div class="step done"><span class="circle">✓</span><span class="s-title">提交报修</span><span class="line"></span></div>
+      <div class="step done"><span class="circle">✓</span><span class="s-title">派单</span><span class="line"></span></div>
+      <div class="step done"><span class="circle">✓</span><span class="s-title">维修处理</span><span class="line"></span></div>
+      <div class="step active"><span class="circle">4</span><span class="s-title">验收</span></div>
+    </div>
+    <div class="steps" data-show="status=done">
+      <div class="step done"><span class="circle">✓</span><span class="s-title">提交报修</span><span class="line"></span></div>
+      <div class="step done"><span class="circle">✓</span><span class="s-title">派单</span><span class="line"></span></div>
+      <div class="step done"><span class="circle">✓</span><span class="s-title">维修处理</span><span class="line"></span></div>
+      <div class="step done"><span class="circle">✓</span><span class="s-title">验收</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tabs" data-tabs="d">
+      <span class="tab active" data-tab="info">报修信息</span>
+      <span class="tab" data-tab="repair">维修记录</span>
+      <span class="tab" data-tab="log">操作日志</span>
+    </div>
+    <div data-tab-panel="d:info">
+      <div class="desc-list cols-2">
+        <div class="desc-item span-all"><span class="k">故障描述</span><span class="v">开模时液压系统有明显异响，压力表在 8–14 MPa 间波动，已暂停生产。</span></div>
+        <div class="desc-item"><span class="k">故障类型</span><span class="v">液压系统</span></div>
+        <div class="desc-item"><span class="k">是否停机</span><span class="v"><span class="tag plain tag-red">已停机</span></span></div>
+      </div>
+      <div class="mt-16 fs-13 text-2 mb-8">现场照片（3）</div>
+      <div class="m-photos"><span class="m-photo"></span><span class="m-photo"></span><span class="m-photo"></span></div>
+    </div>
+    <div data-tab-panel="d:repair">
+      <div class="empty" data-show="status=pending"><div class="e-icon"><i data-icon="tool"></i></div><div class="e-title">暂无维修记录</div><div>派单后工程师提交的处理过程会显示在这里。</div></div>
+      <div data-hide="status=pending">
+        <div class="desc-list cols-2">
+          <div class="desc-item"><span class="k">故障原因</span><span class="v">液压泵吸油滤芯堵塞，油温偏高</span></div>
+          <div class="desc-item"><span class="k">处理措施</span><span class="v">更换滤芯，补充液压油 20 L，排气</span></div>
+          <div class="desc-item"><span class="k">更换备件</span><span class="v">吸油滤芯 HF-120 × 1</span></div>
+          <div class="desc-item"><span class="k">工时</span><span class="v">2.5 小时</span></div>
+        </div>
+      </div>
+    </div>
+    <div data-tab-panel="d:log">
+      <ul class="timeline">
+        <li class="green" data-show="status=done"><div class="t-title">验收通过 · 周婷</div><div class="t-time">2026-11-30 12:30</div></li>
+        <li class="red" data-show="status=rejected"><div class="t-title">验收驳回 · 周婷</div><div class="t-time">2026-11-30 12:05</div><div class="t-body">开模时仍有轻微异响</div></li>
+        <li data-show="status=accept,rejected,done"><div class="t-title">提交维修结果 · 吴杰</div><div class="t-time">2026-11-30 11:42</div></li>
+        <li data-hide="status=pending"><div class="t-title">派单 · 林涛</div><div class="t-time">2026-11-30 09:25</div><div class="diff">维修工程师：<del>未指派</del> → <ins>吴杰</ins></div></li>
+        <li class="gray"><div class="t-title">提交报修 · 周婷</div><div class="t-time">2026-11-30 09:18</div><div class="t-body">来源：员工端扫码</div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 派单弹窗 -->
+<div class="mask" id="modal-dispatch">
+  <div class="modal">
+    <div class="modal-header"><h2>派单</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field span-all"><label><span class="req">*</span>维修工程师</label>
+          <div class="radio-cards">
+            <div class="radio-card selected"><span class="rc-dot"></span><div class="rc-body"><div class="rc-title">吴杰 <span class="tag tag-green">推荐</span></div><div class="rc-desc">处理中 1 张 · 擅长液压系统</div></div></div>
+            <div class="radio-card"><span class="rc-dot"></span><div class="rc-body"><div class="rc-title">孙磊</div><div class="rc-desc">处理中 3 张</div></div></div>
+            <div class="radio-card"><span class="rc-dot"></span><div class="rc-body"><div class="rc-title">陈浩 <span class="tag tag-red">负载高</span></div><div class="rc-desc">处理中 5 张</div></div></div>
+          </div>
+        </div>
+        <div class="field"><label>计划完成时间</label><input class="input" value="2026-11-30 13:00"></div>
+        <div class="field"><label>派单备注</label><input class="input" placeholder="选填"></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-set-state="status=processing" data-toast="已派单给吴杰">确认派单</button></div>
+  </div>
+</div>
+
+<!-- 关闭工单（危险操作，原因必填） -->
+<div class="mask" id="modal-close">
+  <div class="modal">
+    <div class="modal-header"><h2>关闭工单</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="flex gap-12 items-start mb-16"><span class="confirm-icon"><i data-icon="alert"></i></span><div>关闭后工单不可恢复，报修人会收到通知。</div></div>
+      <div class="field"><label><span class="req">*</span>关闭原因</label><select class="select"><option>重复提交</option><option>无需维修</option><option>其他</option></select></div>
+      <div class="field mt-16"><label><span class="req">*</span>说明</label><textarea class="textarea" placeholder="请填写关闭说明"></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-danger-solid" data-close data-toast="工单已关闭">确认关闭</button></div>
+  </div>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

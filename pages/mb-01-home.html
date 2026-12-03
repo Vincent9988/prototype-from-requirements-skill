@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 范本：移动端首页（顶部色块 + 宫格入口 + 卡片列表 + 底部标签栏自动生成） -->
+<body data-page="MB-01" data-no-navbar>
+<div id="app-content">
+  <div class="m-hero">
+    <div class="flex-between">
+      <div><div class="fs-13">星海制造集团</div><div class="fw-600 mt-8 fs-20">你好，周婷</div></div>
+      <span class="avatar">周</span>
+    </div>
+  </div>
+
+  <div class="m-section">
+    <div class="m-card">
+      <div class="m-grid">
+        <a href="mb-02-report.html"><div class="g-icon"><i data-icon="scan"></i></div>扫码报修</a>
+        <a href="mb-02-report.html"><div class="g-icon"><i data-icon="edit"></i></div>手动报修</a>
+        <a href="mb-03-my-tickets.html"><div class="g-icon"><i data-icon="file"></i></div>我的工单</a>
+        <a data-toast="示例：未纳入本期原型"><div class="g-icon"><i data-icon="phone"></i></div>紧急电话</a>
+      </div>
+    </div>
+
+    <a class="m-card flex gap-12" href="mb-04-ticket-progress.html?state=status=accept">
+      <span class="confirm-icon"><i data-icon="check-square"></i></span>
+      <div class="flex-1"><div class="fw-600">有 1 张工单待您验收</div><div class="fs-13 text-3">输送带 CV-12 · 吴杰已完成维修</div></div>
+      <span class="text-3">›</span>
+    </a>
+
+    <div class="m-section-title">进行中的工单 <a href="mb-03-my-tickets.html">全部</a></div>
+    <a class="m-list-item" href="mb-04-ticket-progress.html?state=status=processing">
+      <div class="li-head"><span class="li-title">注塑机 IM-07</span><span class="tag tag-blue">处理中</span></div>
+      <div class="li-meta">开模时液压异响，压力不稳<br>维修工程师：吴杰 · 预计 13:00 前完成</div>
+    </a>
+    <a class="m-list-item" href="mb-04-ticket-progress.html?state=status=accept">
+      <div class="li-head"><span class="li-title">输送带 CV-12</span><span class="tag tag-orange">待验收</span></div>
+      <div class="li-meta">皮带跑偏<br>维修完成于 2026-11-30 10:40</div>
+    </a>
+
+    <div class="m-section-title">通知</div>
+    <div class="m-cells">
+      <div class="m-cell"><span class="c-value left fs-13">11 月 30 日 22:00–24:00 动力站停机检修</span><span class="c-arrow">›</span></div>
+      <div class="m-cell"><span class="c-value left fs-13">报修小程序新增扫码识别设备功能</span><span class="c-arrow">›</span></div>
+    </div>
+  </div>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>
