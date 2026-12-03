@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 范本：移动端列表（顶部页签 + 搜索 + 列表卡片 + 空状态） -->
+<body data-page="MB-03">
+<div id="app-content">
+  <div class="m-tabs" data-tabs="t">
+    <span class="m-tab active" data-tab="all">全部</span>
+    <span class="m-tab" data-tab="doing">处理中</span>
+    <span class="m-tab" data-tab="accept">待验收</span>
+    <span class="m-tab" data-tab="done">已完成</span>
+  </div>
+  <div class="m-search"><i data-icon="search"></i>搜索设备名称或工单号</div>
+
+  <div class="m-section" data-tab-panel="t:all">
+    <a class="m-list-item" href="mb-04-ticket-progress.html?state=status=processing">
+      <div class="li-head"><span class="li-title">注塑机 IM-07</span><span class="tag tag-blue">处理中</span></div>
+      <div class="li-meta">开模时液压异响，压力不稳<br><span class="mono">WO-2026-11-0458</span> · 11-30 09:18</div>
+    </a>
+    <a class="m-list-item" href="mb-04-ticket-progress.html?state=status=accept">
+      <div class="li-head"><span class="li-title">输送带 CV-12</span><span class="tag tag-orange">待验收</span></div>
+      <div class="li-meta">皮带跑偏<br><span class="mono">WO-2026-11-0449</span> · 11-29 14:05</div>
+    </a>
+    <a class="m-list-item" href="mb-04-ticket-progress.html?state=status=done">
+      <div class="li-head"><span class="li-title">注塑机 IM-03</span><span class="tag tag-green">已完成</span></div>
+      <div class="li-meta">料筒加热圈损坏<br><span class="mono">WO-2026-11-0441</span> · 11-28 08:40</div>
+    </a>
+    <div class="text-center text-3 fs-12 mt-16 mb-16">没有更多了</div>
+  </div>
+  <div class="m-section" data-tab-panel="t:doing">
+    <a class="m-list-item" href="mb-04-ticket-progress.html?state=status=processing">
+      <div class="li-head"><span class="li-title">注塑机 IM-07</span><span class="tag tag-blue">处理中</span></div>
+      <div class="li-meta">开模时液压异响，压力不稳<br><span class="mono">WO-2026-11-0458</span> · 11-30 09:18</div>
+    </a>
+  </div>
+  <div class="m-section" data-tab-panel="t:accept">
+    <a class="m-list-item" href="mb-04-ticket-progress.html?state=status=accept">
+      <div class="li-head"><span class="li-title">输送带 CV-12</span><span class="tag tag-orange">待验收</span></div>
+      <div class="li-meta">皮带跑偏<br><span class="mono">WO-2026-11-0449</span> · 11-29 14:05</div>
+    </a>
+  </div>
+  <div data-tab-panel="t:done">
+    <div class="empty"><div class="e-icon"><i data-icon="inbox"></i></div><div class="e-title">本月暂无已完成工单</div><div class="fs-13">更早的记录可在电脑端查询</div></div>
+  </div>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

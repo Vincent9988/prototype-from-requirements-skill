@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 范本：移动端详情（状态切换器放左侧 + 状态卡 + 信息单元格 + 时间线 + 底部操作 + 底部弹层） -->
+<body data-page="MB-04" data-default-state="status=processing">
+
+<div class="state-switcher" data-aside>
+  <span class="ss-label">原型状态：</span>
+  <span class="ss-btn" data-set-state="status=pending">待派单</span>
+  <span class="ss-btn" data-set-state="status=processing">处理中</span>
+  <span class="ss-btn" data-set-state="status=accept">待验收</span>
+  <span class="ss-btn" data-set-state="status=done">已完成</span>
+</div>
+
+<div id="app-content">
+  <div class="m-section">
+    <div class="m-card">
+      <div class="flex-between">
+        <span class="fw-600 fs-18">
+          <span data-show="status=pending">等待派单</span><span data-show="status=processing">维修处理中</span><span data-show="status=accept">请您验收</span><span data-show="status=done">已完成</span>
+        </span>
+        <span class="tag tag-gray" data-show="status=pending">待派单</span>
+        <span class="tag tag-blue" data-show="status=processing">处理中</span>
+        <span class="tag tag-orange" data-show="status=accept">待验收</span>
+        <span class="tag tag-green" data-show="status=done">已完成</span>
+      </div>
+      <div class="fs-13 text-3 mt-8">
+        <span data-show="status=pending">已提交 12 分钟，主管将尽快派单</span>
+        <span data-show="status=processing">吴杰正在处理，预计 13:00 前完成</span>
+        <span data-show="status=accept">维修已完成，请确认设备是否恢复正常</span>
+        <span data-show="status=done">感谢您的评价</span>
+      </div>
+    </div>
+
+    <div class="m-cells">
+      <div class="m-cell"><span class="c-label">工单号</span><span class="c-value mono">WO-2026-11-0458</span></div>
+      <div class="m-cell"><span class="c-label">设备</span><span class="c-value">注塑机 IM-07</span></div>
+      <div class="m-cell"><span class="c-label">故障描述</span><span class="c-value">开模时液压异响，压力不稳</span></div>
+      <div class="m-cell" data-hide="status=pending"><span class="c-label">维修工程师</span><span class="c-value">吴杰 <a class="ml-8" data-toast="正在呼叫 139****0815">拨打</a></span></div>
+      <div class="m-cell" data-show="status=accept,done"><span class="c-label">处理结果</span><span class="c-value">更换吸油滤芯，补充液压油</span></div>
+    </div>
+
+    <div class="m-section-title">处理进度</div>
+    <div class="m-card">
+      <ul class="timeline">
+        <li class="green" data-show="status=done"><div class="t-title">验收通过</div><div class="t-time">11-30 12:30 · 周婷</div></li>
+        <li data-show="status=accept,done"><div class="t-title">维修完成</div><div class="t-time">11-30 11:42 · 吴杰</div></li>
+        <li data-hide="status=pending"><div class="t-title">工程师已接单</div><div class="t-time">11-30 09:30 · 吴杰</div></li>
+        <li data-hide="status=pending"><div class="t-title">已派单</div><div class="t-time">11-30 09:25 · 林涛</div></li>
+        <li class="gray"><div class="t-title">提交报修</div><div class="t-time">11-30 09:18 · 周婷</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="m-bottom-bar" data-show="status=accept">
+    <button class="m-btn-block ghost" data-open="sheet-reject">未修好</button>
+    <button class="m-btn-block" data-open="modal-accept">确认修好</button>
+  </div>
+  <div class="m-bottom-bar" data-show="status=pending,processing">
+    <button class="m-btn-block ghost" data-toast="已提醒处理人">催一下</button>
+  </div>
+</div>
+
+<div class="mask" id="modal-accept">
+  <div class="modal">
+    <div class="modal-header"><h2>确认设备已修好？</h2></div>
+    <div class="modal-body">确认后工单将完成，无法再次发起验收</div>
+    <div class="modal-footer"><button class="btn" data-close>再看看</button><button class="btn btn-primary" data-close data-set-state="status=done" data-toast="验收完成">确认</button></div>
+  </div>
+</div>
+
+<!-- 底部弹层：mask 加 sheet -->
+<div class="mask sheet" id="sheet-reject">
+  <div class="modal">
+    <div class="modal-header"><h2>说明未修好的情况</h2></div>
+    <div class="modal-body">
+      <div class="m-cells"><div class="m-cell vertical"><textarea placeholder="例如：开模时仍有轻微异响（必填）"></textarea></div></div>
+      <div class="m-photos"><span class="m-photo add">+</span></div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-set-state="status=processing" data-toast="已退回工程师">提交</button></div>
+  </div>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>
