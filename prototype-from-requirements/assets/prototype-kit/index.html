@@ -2,165 +2,154 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>原型导航</title>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-no-layout>
-<!-- 本页完全由 js/config.js 驱动，不需要修改。页面数量多时用顶部搜索与筛选快速定位。 -->
-<section class="portal-hero">
-  <h1 id="p-name"></h1>
-  <p id="p-desc"></p>
-  <div class="meta" id="p-meta"></div>
-</section>
-
-<div class="portal-body">
-  <div class="portal-stats" id="stats"></div>
-
-  <nav class="portal-nav">
-    <a href="#sec-ends">各端入口</a>
-    <a href="#sec-flows" id="nav-flows">核心流程</a>
-    <a href="#sec-catalog">页面目录</a>
-  </nav>
-
-  <div class="section-title" id="sec-ends">各端入口</div>
-  <div class="end-grid" id="end-cards"></div>
-
-  <div id="flow-wrap">
-    <div class="section-title" id="sec-flows">核心业务流程 <small>点击节点依次走完整条链路</small></div>
-    <div class="flow-list" id="flows"></div>
-    <div class="flow-more hidden" id="flow-more"><button class="btn btn-sm" id="flow-toggle">展开全部流程</button></div>
+<!-- 本页完全由 js/config.js 驱动，不需要修改。页面再多也只有三个标签页，页面目录支持搜索和筛选。 -->
+<header class="pt-hero">
+  <div class="pt-wrap">
+    <div class="pt-brand"><span class="pt-logo" id="logo"></span><span>产品原型</span><span class="pt-ver" id="p-ver"></span></div>
+    <h1 id="p-name"></h1>
+    <p id="p-desc"></p>
+    <div class="pt-meta" id="p-meta"></div>
+    <div class="pt-stats" id="stats"></div>
   </div>
+</header>
 
-  <div id="legend-wrap">
-    <div class="section-title">状态色彩约定</div>
-    <div class="card"><div class="legend" id="legend"></div></div>
-  </div>
+<main class="pt-wrap pt-main">
+  <div class="pt-label">各端入口 <small>点击进入对应端的首页</small></div>
+  <section class="pt-ends" id="ends"></section>
 
-  <div class="section-title" id="sec-catalog">页面目录 <small id="page-count"></small>
-    <span class="st-right"><button class="btn btn-sm" id="btn-collapse">全部收起</button><button class="btn btn-sm" id="btn-expand">全部展开</button></span>
-  </div>
-  <div class="catalog-tools">
-    <input class="input" id="q" placeholder="搜索页面编号 / 名称 / 说明">
-    <div class="group">所属端 <div class="segmented" id="f-end"></div></div>
-    <div class="group">优先级 <div class="segmented" id="f-prio"></div></div>
-    <span class="count" id="match-count"></span>
-  </div>
-  <div id="catalog"></div>
-</div>
+  <section class="pt-panel">
+    <div class="pt-tabs" id="tabs"></div>
+    <div class="pt-body">
+      <div id="panel-flows"></div>
+      <div id="panel-catalog" class="hidden">
+        <div class="pt-tools">
+          <input class="input" id="q" placeholder="搜索页面编号 / 名称 / 说明">
+          <select class="select" id="f-end"></select>
+          <select class="select" id="f-prio"><option value="all">全部优先级</option><option>P0</option><option>P1</option><option>P2</option></select>
+          <button class="btn btn-sm" id="btn-toggle">全部收起</button>
+          <span class="pt-count" id="match"></span>
+        </div>
+        <div id="catalog"></div>
+      </div>
+      <div id="panel-legend" class="hidden"><div class="legend" id="legend"></div></div>
+    </div>
+  </section>
+  <div class="pt-foot" id="foot"></div>
+</main>
 
 <script src="js/config.js"></script>
 <script src="js/app.js"></script>
 <script>
 (function () {
   var C = Proto.config, P = Proto.PAGES, E = Proto.ENDS, esc = Proto.esc;
-  var keys = Object.keys(E);
+  var keys = Object.keys(E), prod = C.product || {};
   Proto.applyTheme(document.body, keys[0]);
-  document.title = "原型导航 - " + (C.product.name || "");
-  document.getElementById("p-name").textContent = (C.product.name || "") + " · 产品原型";
-  document.getElementById("p-desc").textContent = C.product.description || "";
-  document.getElementById("p-meta").innerHTML = [
-    ["原型版本", C.product.version], ["需求依据", C.product.basis], ["终端", C.product.canvas], ["更新日期", C.product.date]
-  ].filter(function (x) { return x[1]; }).map(function (x) { return "<span>" + x[0] + "：" + esc(x[1]) + "</span>"; }).join("");
-
-  function color(k) { return Proto.themeOf(k).primary; }
-  function real(p) { return !p.alias; }
+  var real = function (p) { return !p.alias; };
   var flows = C.flows || [], legend = C.legend || [];
+  var $ = function (id) { return document.getElementById(id); };
 
-  // 概览数字
-  var p0 = P.filter(function (p) { return p.p === "P0"; }).length;
-  document.getElementById("stats").innerHTML = [
-    [P.filter(real).length, "个页面"], [keys.length, "个端 / 入口"], [flows.length, "条核心流程"], [p0, "个 P0 核心页面"]
-  ].map(function (x) { return '<div class="portal-stat"><b>' + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("");
+  // 头部
+  document.title = "原型导航 - " + (prod.name || "");
+  $("logo").innerHTML = Proto.icon("dashboard");
+  $("p-ver").textContent = prod.version || ""; if (!prod.version) $("p-ver").classList.add("hidden");
+  $("p-name").textContent = prod.name || "";
+  $("p-desc").textContent = prod.description || "";
+  var metas = [prod.canvas, prod.basis ? "依据 " + prod.basis : "", prod.date ? "更新 " + prod.date : ""].filter(Boolean);
+  $("p-meta").innerHTML = metas.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("");
+  var stats = [[P.filter(real).length, "个页面"], [keys.length, "个端"]];
+  if (flows.length) stats.push([flows.length, "条核心流程"]);
+  $("stats").innerHTML = stats.map(function (x) { return '<div class="pt-stat"><b>' + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("");
+  $("foot").textContent = [prod.name, prod.version, prod.date].filter(Boolean).join(" · ");
 
-  // 各端入口：只显示统计和进入按钮，不罗列页面
-  document.getElementById("end-cards").innerHTML = keys.map(function (k) {
-    var e = E[k], list = P.filter(function (p) { return p.end === k; });
+  // 各端入口：整卡可点，显示角色、页面数与优先级分布
+  var iconOf = { admin: "dashboard", mobile: "phone", none: "user" };
+  $("ends").innerHTML = keys.map(function (k) {
+    var e = E[k], th = Proto.themeOf(k), list = P.filter(function (p) { return p.end === k; });
     var cnt = function (lv) { return list.filter(function (p) { return p.p === lv; }).length; };
-    var home = e.home && Proto.byId(e.home);
-    return '<div class="end-card" style="--end-color:' + color(k) + '"><h2>' + esc(e.name) + '<span class="cnt">' + list.filter(real).length + ' 个页面</span></h2>' +
-      '<div class="users">' + esc(e.users || "") + "</div>" +
-      '<div class="prio"><span class="tag plain tag-red">P0 ' + cnt("P0") + '</span><span class="tag plain tag-orange">P1 ' + cnt("P1") + '</span><span class="tag plain tag-gray">P2 ' + cnt("P2") + "</span></div>" +
-      '<div class="go">' + (home ? '<a class="btn btn-sm btn-primary" href="' + Proto.href(e.home) + '">进入' + esc(home.name) + "</a>" : "") +
-      '<a class="btn btn-sm" href="#sec-catalog" data-filter-end="' + k + '">查看页面</a></div></div>';
+    var link = e.home && Proto.byId(e.home) ? Proto.href(e.home) : "#";
+    return '<a class="pt-end" href="' + link + '" style="--end-color:' + th.primary + ";--end-bg:" + th.bg + '">' +
+      '<div class="pt-end-top"><span class="pt-end-ic">' + Proto.icon(iconOf[e.layout] || "dashboard") + "</span><div>" +
+      '<div class="pt-end-name">' + esc(e.name) + '</div><div class="pt-end-users">' + esc(e.users || "") + "</div></div></div>" +
+      '<div class="pt-end-foot"><span class="tag plain tag-outline">' + list.filter(real).length + ' 页</span>' +
+      (cnt("P0") ? '<span class="tag plain tag-red">P0 ' + cnt("P0") + "</span>" : "") + (cnt("P1") ? '<span class="tag plain tag-orange">P1 ' + cnt("P1") + "</span>" : "") +
+      '<span class="pt-end-go">进入首页 →</span></div></a>';
   }).join("");
+
+  // 标签页：只显示有内容的
+  var tabs = [];
+  if (flows.length) tabs.push(["flows", "核心流程", flows.length]);
+  tabs.push(["catalog", "页面目录", P.length]);
+  if (legend.length) tabs.push(["legend", "状态约定", ""]);
+  function showTab(id) {
+    tabs.forEach(function (t) { $("panel-" + t[0]).classList.toggle("hidden", t[0] !== id); });
+    document.querySelectorAll(".pt-tab").forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-tab") === id); });
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search + "#" + id);
+  }
+  $("tabs").innerHTML = tabs.map(function (t) { return '<span class="pt-tab" data-tab="' + t[0] + '">' + t[1] + (t[2] !== "" ? "<em>" + t[2] + "</em>" : "") + "</span>"; }).join("");
+  $("tabs").onclick = function (e) { var t = e.target.closest(".pt-tab"); if (t) showTab(t.getAttribute("data-tab")); };
 
   // 流程：默认显示前 4 条
   var LIMIT = 4, expanded = false;
-  if (!flows.length) { document.getElementById("flow-wrap").classList.add("hidden"); document.getElementById("nav-flows").classList.add("hidden"); }
   function renderFlows() {
     var list = expanded ? flows : flows.slice(0, LIMIT);
-    document.getElementById("flows").innerHTML = list.map(function (f, i) {
-      return '<div class="flow-card"><div class="f-head"><span class="f-no">' + (i + 1) + "</span><h2>" + esc(f.title) + '</h2></div><div class="flow-steps">' +
+    $("panel-flows").innerHTML = list.map(function (f, i) {
+      return '<div class="pt-flow"><div class="pt-flow-title"><span class="pt-flow-no">' + (i + 1) + "</span>" + esc(f.title) + '</div><div class="pt-steps">' +
         f.steps.map(function (s, j) {
           var p = Proto.byId(s[0]) || { end: keys[0] };
-          return '<div class="flow-step"><a style="--end-color:' + color(p.end) + '" href="' + Proto.href(s[0], s[2]) + '"><span class="fs-end">' + esc((E[p.end] || {}).name || "") + " · " + esc(s[0]) + "</span>" + esc(s[1]) + "</a>" + (j < f.steps.length - 1 ? '<span class="arrow">→</span>' : "") + "</div>";
+          return '<div class="pt-step"><a style="--end-color:' + Proto.themeOf(p.end).primary + '" href="' + Proto.href(s[0], s[2]) + '"><small>' + esc((E[p.end] || {}).name || "") + " · " + esc(s[0]) + "</small>" + esc(s[1]) + "</a>" + (j < f.steps.length - 1 ? "<i>→</i>" : "") + "</div>";
         }).join("") + "</div></div>";
-    }).join("");
-    var more = document.getElementById("flow-more");
-    more.classList.toggle("hidden", flows.length <= LIMIT);
-    document.getElementById("flow-toggle").textContent = expanded ? "收起" : "展开全部 " + flows.length + " 条流程";
+    }).join("") + (flows.length > LIMIT ? '<div class="pt-more"><button class="btn btn-sm" id="flow-toggle">' + (expanded ? "收起" : "展开全部 " + flows.length + " 条流程") + "</button></div>" : "");
+    var b = $("flow-toggle"); if (b) b.onclick = function () { expanded = !expanded; renderFlows(); };
   }
-  document.getElementById("flow-toggle").onclick = function () { expanded = !expanded; renderFlows(); };
   renderFlows();
 
   // 图例
-  if (!legend.length) document.getElementById("legend-wrap").classList.add("hidden");
-  document.getElementById("legend").innerHTML = legend.map(function (l) { return '<span><i class="c-' + l[0] + '"></i>' + esc(l[1]) + "</span>"; }).join("");
+  $("legend").innerHTML = legend.map(function (l) { return '<span><i class="c-' + l[0] + '"></i>' + esc(l[1]) + "</span>"; }).join("");
 
-  // 页面目录：按端分组 + 搜索 + 端 / 优先级筛选 + 折叠
-  var state = { q: "", end: "all", prio: "all" };
-  function seg(el, items, key) {
-    el.innerHTML = items.map(function (it) { return '<span class="seg' + (state[key] === it[0] ? " active" : "") + '" data-v="' + it[0] + '">' + esc(it[1]) + "</span>"; }).join("");
-    el.onclick = function (e) {
-      var t = e.target.closest(".seg"); if (!t) return;
-      state[key] = t.getAttribute("data-v"); sync();
-    };
-  }
-  function sync() {
-    document.querySelectorAll("#f-end .seg").forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-v") === state.end); });
-    document.querySelectorAll("#f-prio .seg").forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-v") === state.prio); });
-    renderCatalog();
-  }
-  seg(document.getElementById("f-end"), [["all", "全部"]].concat(keys.map(function (k) { return [k, E[k].name]; })), "end");
-  seg(document.getElementById("f-prio"), [["all", "全部"], ["P0", "P0"], ["P1", "P1"], ["P2", "P2"]], "prio");
-  document.getElementById("q").oninput = function (e) { state.q = e.target.value.trim().toLowerCase(); renderCatalog(); };
-  document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-filter-end]"); if (t) { state.end = t.getAttribute("data-filter-end"); sync(); }
-  });
-
-  var collapsed = {};
+  // 页面目录
+  $("f-end").innerHTML = '<option value="all">全部端</option>' + keys.map(function (k) { return '<option value="' + k + '">' + esc(E[k].name) + "</option>"; }).join("");
+  var st = { q: "", end: "all", prio: "all" }, collapsed = {}, allCollapsed = false;
   function renderCatalog() {
     var total = 0, html = "";
     keys.forEach(function (k) {
-      if (state.end !== "all" && state.end !== k) return;
+      if (st.end !== "all" && st.end !== k) return;
       var list = P.filter(function (p) {
-        if (p.end !== k) return false;
-        if (state.prio !== "all" && p.p !== state.prio) return false;
-        if (state.q && (p.id + " " + p.name + " " + (p.desc || "")).toLowerCase().indexOf(state.q) < 0) return false;
-        return true;
+        return p.end === k && (st.prio === "all" || p.p === st.prio) &&
+          (!st.q || (p.id + " " + p.name + " " + (p.desc || "")).toLowerCase().indexOf(st.q) > -1);
       });
       if (!list.length) return;
       total += list.length;
-      var forceOpen = !!state.q;
-      html += '<div class="catalog-group' + (collapsed[k] && !forceOpen ? " collapsed" : "") + '" data-end="' + k + '" style="--end-color:' + color(k) + '">' +
-        '<div class="catalog-group-head"><span class="dot"></span><h3>' + esc(E[k].name) + '</h3><span class="cnt">' + list.length + ' 项</span><span class="chev">' + Proto.icon("chevron-right") + '</span></div><div class="page-grid">' +
+      html += '<div class="pt-group' + (collapsed[k] && !st.q ? " collapsed" : "") + '" data-end="' + k + '" style="--end-color:' + Proto.themeOf(k).primary + '">' +
+        '<div class="pt-group-head"><span class="dot"></span>' + esc(E[k].name) + '<span class="n">' + list.length + '</span><span class="chev">' + Proto.icon("chevron-right") + '</span></div><div class="pt-pages">' +
         list.map(function (p) {
-          var pTag = p.p === "P0" ? "tag-red" : p.p === "P1" ? "tag-orange" : "tag-gray";
-          return '<a class="page-item" href="' + Proto.href(p.id) + '"><div class="pi-top"><span class="pi-id">' + esc(p.id) + '</span>' +
-            (p.alias ? '<span class="tag plain tag-outline">弹窗/状态</span>' : "") + '<span class="tag plain ' + pTag + '">' + esc(p.p || "-") + "</span></div>" +
-            '<div class="pi-name">' + esc(p.name) + '</div><div class="pi-desc">' + esc(p.desc || "") + "</div></a>";
+          return '<a class="pt-page" href="' + Proto.href(p.id) + '"><div class="top"><span class="pid">' + esc(p.id) + "</span>" + (p.alias ? '<span class="pa">弹窗</span>' : "") +
+            '<span class="pp ' + esc(p.p || "") + '">' + esc(p.p || "-") + '</span></div><div class="pname">' + esc(p.name) + '</div><div class="pdesc">' + esc(p.desc || "") + "</div></a>";
         }).join("") + "</div></div>";
     });
-    document.getElementById("catalog").innerHTML = html || '<div class="empty"><div class="e-icon">' + Proto.icon("search") + '</div><div class="e-title">没有匹配的页面</div><div>换个关键字或清除筛选条件试试。</div></div>';
-    document.getElementById("match-count").textContent = "匹配 " + total + " / " + P.length + " 项";
-    document.getElementById("page-count").textContent = "共 " + P.length + " 项";
-    document.querySelectorAll(".catalog-group-head").forEach(function (h) {
+    $("catalog").innerHTML = html || '<div class="empty"><div class="e-icon">' + Proto.icon("search") + '</div><div class="e-title">没有匹配的页面</div><div>换个关键字或清除筛选条件试试。</div></div>';
+    $("match").textContent = "匹配 " + total + " / " + P.length;
+    document.querySelectorAll(".pt-group-head").forEach(function (h) {
       h.onclick = function () { var g = h.parentElement, k = g.getAttribute("data-end"); collapsed[k] = !collapsed[k]; g.classList.toggle("collapsed", collapsed[k]); };
     });
   }
-  document.getElementById("btn-collapse").onclick = function () { keys.forEach(function (k) { collapsed[k] = true; }); renderCatalog(); };
-  document.getElementById("btn-expand").onclick = function () { collapsed = {}; renderCatalog(); };
+  $("q").oninput = function (e) { st.q = e.target.value.trim().toLowerCase(); renderCatalog(); };
+  $("f-end").onchange = function (e) { st.end = e.target.value; renderCatalog(); };
+  $("f-prio").onchange = function (e) { st.prio = e.target.value; renderCatalog(); };
+  $("btn-toggle").onclick = function () {
+    allCollapsed = !allCollapsed;
+    keys.forEach(function (k) { collapsed[k] = allCollapsed; });
+    $("btn-toggle").textContent = allCollapsed ? "全部展开" : "全部收起";
+    renderCatalog();
+  };
   renderCatalog();
+
+  var h = location.hash.replace("#", "");
+  showTab(tabs.some(function (t) { return t[0] === h; }) ? h : tabs[0][0]);
 })();
 </script>
 </body>
